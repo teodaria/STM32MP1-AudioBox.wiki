@@ -13,13 +13,39 @@ Those are the steps to quickly start with the AudioBox project:
   * Mount the display
 
 - Download all the layers using git repo:
-'repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git'
-'repo sync'
+```
+repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git`
+
+repo sync
+```
+
 - Source the oe script: 
-'. ./openembedded-core/oe-init-build-env'
+
+`. ./openembedded-core/oe-init-build-env`
+
 - Add the following modification in the build/conf/local.conf file:
-'MACHINE ??= "stm32mp1"'
-'DISTRO ?= "audiobox-distro"'
+
+`MACHINE ??= "stm32mp1"`
+
+`DISTRO ?= "audiobox-distro"`
+
+- Add the layers in build/conf/bblayers.conf:
+```
+BBLAYERS ?= " \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/openembedded-core/meta \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-st/meta-st-stm32mp \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-audiobox-kernel \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-audiobox-distro \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-python \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-oe \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-xfce \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-networking \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-gnome \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-musicians \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-openembedded/meta-multimedia \
+  /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/meta-qt5 \
+  "
+```
 
 
 
