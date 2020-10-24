@@ -53,6 +53,14 @@ BBLAYERS ?= " \
 bitbake audiobox-image
 ```
 
+- Create the SD-Card launching the script you find in `build/tmp-glibc/deploy/images/stm32mp1/scripts`:
+```
+./create_sdcard_from_flashlayout.sh ../flashlayout_audiobox-image/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv
+```
+Then follow the instructions for flashing the SD-CARD
+
+- Insert the SD-CARD in the and power the board
+
 
 
 
