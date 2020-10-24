@@ -1,3 +1,5 @@
+This quick start guide is a work in progress.
+
 Those are the steps to quickly start with the AudioBox project:
 
 - Prerequisites:
