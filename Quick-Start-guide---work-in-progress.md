@@ -13,5 +13,14 @@ Those are the steps to quickly start with the AudioBox project:
   * Mount the display
 
 - Download all the layers using git repo:
+'repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git'
+'repo sync'
+- Source the oe script: 
+'. ./openembedded-core/oe-init-build-env'
+- Add the following modification in the build/conf/local.conf file:
+'MACHINE ??= "stm32mp1"'
+'DISTRO ?= "audiobox-distro"'
+
+
 
 
