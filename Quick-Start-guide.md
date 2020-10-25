@@ -1,38 +1,41 @@
 This quick start guide is a work in progress.
 
-Those are the steps to quickly start with the AudioBox project:
+Those are the steps to quickly start with the MP1-AudioBox project:
 
 - Prerequisites:
   * Linux PC. Developed and tested using Ubuntu 18.04.5 LTS.
   * 16Gb SD-Card
   * [STM32MP157C-DK2](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html) development kit
-  * [MP1-AudioBox addon](https://github.com/teodaria/audio_hw_if).
+  * [MP1-AudioBox](https://github.com/teodaria/audio_hw_if) board
 
-- Hardware modifications on the [STM32MP157C-DK2](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html) development kit
-  * Remove the display (if present)
-  * Change the solder bridges on the [STM32MP157C-DK2](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html) development kit to disconnect the onboard codec and route the SAI signals to the 40 pins connector:
-    * XX TODO list all of them
-  * Mount the display
+- Hardware setup:
+  * Remove the LCD
+  * Modify the solder bridges on the [STM32MP157C-DK2](https://www.st.com/en/evaluation-tools/stm32mp157c-dk2.html) development kit to disconnect the onboard codec and route the SAI signals to the 40 pins connector:
+    * Open: SB1, SB2, SB3, SB4
+    * Close: SB13, SB14, SB15, SB16
+  * Plug the MP1-Audiobox add-on board
+  * Re-connect the LCD
 
-- Download all the layers using git repo:
+- Software setup and distro build:
+  * Download all the layers using git repo:
 ```
-repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git`
+repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git
 repo sync
 ```
 
-- Source the oe script: 
+  * Source the openembedded script: 
 
 ```
 . ./openembedded-core/oe-init-build-env
 ```
 
-- Add the following modification in the build/conf/local.conf file:
+  * Add the following modification in the build/conf/local.conf file to enable the right BSP and distribution:
 ```
 MACHINE ??= "stm32mp1"
 DISTRO ?= "audiobox-distro"
 ```
 
-- Add the layers in build/conf/bblayers.conf:
+  * Add the layers in build/conf/bblayers.conf:
 ```
 BBLAYERS ?= " \
   /home/matteo/MP1_Audio_Box/AUDIOBOX_build/layers/openembedded-core/meta \
@@ -50,12 +53,12 @@ BBLAYERS ?= " \
   "
 ```
 
-- Build the image:
+  * Build the image:
 ```
 bitbake audiobox-image
 ```
 
-- Create the SD-Card launching the script you find in `build/tmp-glibc/deploy/images/stm32mp1/scripts`:
+  * Create the SD-Card: launch the script you find in `build/tmp-glibc/deploy/images/stm32mp1/scripts`:
 ```
 ./create_sdcard_from_flashlayout.sh ../flashlayout_audiobox-image/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv
 ```
