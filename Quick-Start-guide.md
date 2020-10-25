@@ -1,5 +1,3 @@
-This quick start guide is a work in progress.
-
 Those are the steps to quickly start with the MP1-AudioBox project:
 
 **Prerequisites**
@@ -62,12 +60,12 @@ Then follow the instructions for flashing the SD-CARD
 
 To start using the system, insert the SD-CARD in the and power the board using the dedicated USB-C connector. 
 
-One of the most effective way to work is using SSH with X forwarding. 
+One effective way to work with the system is using SSH with X forwarding. 
 One of the way to enable this would be:
 * Connect the STM32MP157C-DK2 to your development PC with both:
   * micro-USB connector to the ST-Link USB port
   * Ethernet cable connecting the development PC with STM32MP157C-DK2
-* setup a static address on the PC: 192.168.0.1
+* setup a static address on the PC (192.168.0.1 for example)
 * Connect to the STM32MP1 target using the serial connection (for example, using minicom)
 ```
 minicom -D /dev/ttyACM0
