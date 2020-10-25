@@ -12,7 +12,7 @@ Those are the steps to quickly start with the MP1-AudioBox project:
     * Open: SB1, SB2, SB3, SB4
     * Close: SB13, SB14, SB15, SB16
 * Plug the MP1-Audiobox add-on board
-* Re-connect the LCD
+* Re-connect the LCD (if you want to use it)
 
 **Software setup and distribution build**
 * Download all the layers using git repo:
@@ -50,7 +50,7 @@ BBLAYERS ?= " \
 ```
 bitbake audiobox-image
 ```
-* Create the SD-Card: launch the script you find in `build/tmp-glibc/deploy/images/stm32mp1/scripts`:
+* Create the SD-Card image: launch the script you find in `build/tmp-glibc/deploy/images/stm32mp1/scripts`:
 ```
 ./create_sdcard_from_flashlayout.sh ../flashlayout_audiobox-image/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv
 ```
