@@ -58,7 +58,7 @@ Then follow the instructions for flashing the SD-CARD
 
 **First run**
 
-To start using the system, insert the SD-CARD in the and power the board using the dedicated USB-C connector. 
+To start using the system, insert the SD-CARD in the slot and power the board using the dedicated USB-C connector. 
 
 One effective way to work with the system is using SSH with X forwarding. 
 One of the way to enable this would be:
