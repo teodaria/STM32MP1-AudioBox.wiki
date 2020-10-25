@@ -58,14 +58,18 @@ bitbake audiobox-image
 ```
 Then follow the instructions for flashing the SD-CARD
 
-** First run **
+**First run**
 
 To start using the  Insert the SD-CARD in the and power the board using the dedicated USB-C connector. 
 
 The most effective way to start using the system is using SSH with X forwarding. 
 One of the way to enable this would be:
 * Connect the STM32MP157C-DK2 to your development PC with both:
-  * micro-USB connector to the 
+  * micro-USB connector to the ST-Link USB port
+  * Ethernet cable connecting the development PC with STM32MP157C-DK2
+* setup a static address on the PC
+* Connect to the STM32MP1 using the serial console to setup a static address on the same subnet
+
 
 
 
