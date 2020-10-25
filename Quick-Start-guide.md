@@ -60,15 +60,28 @@ Then follow the instructions for flashing the SD-CARD
 
 **First run**
 
-To start using the  Insert the SD-CARD in the and power the board using the dedicated USB-C connector. 
+To start using the system, insert the SD-CARD in the and power the board using the dedicated USB-C connector. 
 
-The most effective way to start using the system is using SSH with X forwarding. 
+One of the most effective way to work is using SSH with X forwarding. 
 One of the way to enable this would be:
 * Connect the STM32MP157C-DK2 to your development PC with both:
   * micro-USB connector to the ST-Link USB port
   * Ethernet cable connecting the development PC with STM32MP157C-DK2
-* setup a static address on the PC
-* Connect to the STM32MP1 using the serial console to setup a static address on the same subnet
+* setup a static address on the PC: 192.168.0.1
+* Connect to the STM32MP1 target using the serial connection (for example, using minicom)
+```
+minicom -D /dev/ttyACM0
+```
+* setup a static address for the STM32MP1 target on the same subnet of your PC: type in the minicom terminal
+```
+ifconfig eth0 192.168.0.100 netmask 255.255.255.0 up
+```
+* you can now connect to the STM32MP1 target using SSH from your PC:
+```
+ssh root@192.168.0.100 -X
+```
+
+
 
 
 
