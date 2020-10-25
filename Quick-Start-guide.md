@@ -22,13 +22,10 @@ Those are the steps to quickly start with the MP1-AudioBox project:
 repo init -u https://github.com/teodaria/MP1-audiobox-manifest.git
 repo sync
 ```
-
   * Source the openembedded script: 
-
 ```
 . ./openembedded-core/oe-init-build-env
 ```
-
   * Add the following modification in the build/conf/local.conf file to enable the right BSP and distribution:
 ```
 MACHINE ??= "stm32mp1"
