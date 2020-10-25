@@ -80,6 +80,16 @@ ifconfig eth0 192.168.0.100 netmask 255.255.255.0 up
 ```
 ssh root@192.168.0.100 -X
 ```
+**Audio application example**
+
+* Start the jack daemon:
+```
+jackd -d alsa -C hw:0,1 -P hw:0,0 -p 128 &
+```
+* Open the audio application of your choice, for example guitarix or calf
+
+Be aware that, in general, there may be limits in the amount of effects you can chain and use due to the computation capabilities of an embedded system. The experience respect to adopting a standard PC can be limited.  
+
 
 
 
